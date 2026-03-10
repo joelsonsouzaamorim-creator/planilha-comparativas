@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cadastro Planilha</title>
+
+<link rel="stylesheet" href="cadastro-planilha.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="topbar">
+<h1>Cadastro Planilha</h1>
+<p>Cadastre uma nova planilha antes de iniciar o preenchimento 📊</p>
+</div>
+
+<div class="panel">
+
+<h2>Dados da Planilha</h2>
+
+<div class="controls">
+
+<div class="field span-4">
+<label>Nome da Planilha</label>
+<input id="nomePlanilha" type="text" placeholder="Ex: Pregão Medicamentos 2026">
+</div>
+
+<div class="field span-4">
+<label>Órgão / Setor</label>
+<input id="orgao" type="text">
+</div>
+
+<div class="field span-4">
+<label>Processo / Nº Pregão</label>
+<input id="processo" type="text">
+</div>
+
+<div class="field span-4">
+<label>Modalidade</label>
+<input id="modalidade" type="text">
+</div>
+
+<div class="field span-2">
+<label>SRP</label>
+<select id="srp">
+<option value="NÃO">NÃO</option>
+<option value="SIM">SIM</option>
+</select>
+</div>
+
+<div class="field span-2">
+<label>PL Limite (%)</label>
+<input id="plPercentual" type="number" value="5">
+</div>
+
+<div class="field span-4">
+<label>Pregoeiro</label>
+<input id="pregoeiro" type="text">
+</div>
+
+<div class="field span-12">
+<label>Objeto</label>
+<textarea id="objeto"></textarea>
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="btn-primary" id="btnSalvar">
+Salvar Planilha
+</button>
+
+<button class="btn-secondary" id="btnLimpar">
+Limpar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="cadastro-planilha.js"></script>
+
+</body>
+</html>

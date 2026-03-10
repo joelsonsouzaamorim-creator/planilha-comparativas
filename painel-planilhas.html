@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Planilhas</title>
+  <link rel="stylesheet" href="painel-planilhas.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Sistema</h1>
+        <p>Planilhas Comparativas</p>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" id="menuPlanilhas">
+          Planilhas Prontas
+        </button>
+
+        <button class="menu-item" id="btnCadastrarMenu">
+          Cadastrar Planilha
+        </button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="perfil-barra">
+        <div class="perfil-usuario">
+          <div class="perfil-avatar" id="perfilAvatar">U</div>
+          <div class="perfil-info">
+            <span class="perfil-label">Usuário logado</span>
+            <strong id="nomeUsuarioLogado">Usuário</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar">
+        <div>
+          <h2>Planilhas Prontas</h2>
+          <p>Visualize, abra e gerencie as planilhas já salvas.</p>
+        </div>
+
+        <button class="btn-primary" id="btnCadastrarTopo">
+          Cadastrar Planilha
+        </button>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>Lista de planilhas</h3>
+          <button class="btn-secondary" id="btnAtualizar">
+            Atualizar
+          </button>
+        </div>
+
+        <div id="estadoVazio" class="empty-state">
+          Nenhuma planilha foi salva ainda.
+        </div>
+
+        <div class="table-wrap" id="blocoTabela" style="display: none;">
+          <table>
+            <thead>
+              <tr>
+                <th>NOME DA PLANILHA</th>
+                <th>PROCESSO / PREGÃO</th>
+                <th>ÓRGÃO / SETOR</th>
+                <th>MODALIDADE</th>
+                <th>DATA</th>
+                <th>AÇÕES</th>
+              </tr>
+            </thead>
+            <tbody id="corpoPlanilhas"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="painel-planilhas.js"></script>
+</body>
+</html>

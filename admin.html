@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Administrador</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>Admin</h2>
+        <p>Painel de Controle</p>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" data-filtro="todos">Todos os usuários</button>
+        <button class="menu-item" data-filtro="pendente">Aguardando aprovação</button>
+        <button class="menu-item" data-filtro="aprovado">Usuários aprovados</button>
+        <button class="menu-item" data-filtro="rejeitado">Usuários rejeitados</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Gerenciamento de Usuários</h1>
+          <p>Gerencie solicitações de acesso ao sistema</p>
+        </div>
+      </header>
+
+      <section id="listaSolicitacoes" class="lista-solicitacoes"></section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planilha Comparativa por Item</title>
+  <link rel="stylesheet" href="planilha.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>Planilha Comparativa por Item</h1>
+      <p>Modelo em HTML, CSS e JavaScript com tabela comparativa, mapa sintético, PL manual e exportação. 📊</p>
+    </div>
+
+    <div class="panel">
+      <h2>Cabeçalho da planilha</h2>
+      <div class="controls">
+        <div class="field span-4">
+          <label for="orgao">Órgão / Setor</label>
+          <input id="orgao" type="text" placeholder="Ex.: SECRETARIA DE ESTADO..." />
+        </div>
+
+        <div class="field span-3">
+          <label for="processo">Processo / Nº do Pregão</label>
+          <input id="processo" type="text" placeholder="Ex.: PE 123/2026 ou 0000000/2026" />
+        </div>
+
+        <div class="field span-3">
+          <label for="modalidade">Modalidade</label>
+          <input id="modalidade" type="text" placeholder="Ex.: DISPENSA / PREGÃO" />
+        </div>
+
+        <div class="field span-2">
+          <label for="srp">SRP</label>
+          <select id="srp">
+            <option value="NÃO">NÃO</option>
+            <option value="SIM">SIM</option>
+          </select>
+        </div>
+
+        <div class="field span-3">
+          <label for="plPercentual">PL Limite (%)</label>
+          <input id="plPercentual" type="number" min="1" max="10" step="0.01" value="5" />
+        </div>
+
+        <div class="field span-6">
+          <label for="pregoeiro">Nome do Pregoeiro</label>
+          <input id="pregoeiro" type="text" placeholder="Ex.: JOELSON QUEIROZ SOUZA AMORIM" />
+        </div>
+
+        <div class="field span-12">
+          <label for="objeto">Descrição do Objeto</label>
+          <textarea id="objeto" placeholder="Descreva o objeto da contratação com mais detalhes"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Dados do formulário</h2>
+      <div class="controls">
+        <div class="field span-3">
+          <label for="modoCadastro">Modo de cadastro</label>
+          <select id="modoCadastro">
+            <option value="item">Por item</option>
+            <option value="grupo">Por grupo</option>
+          </select>
+        </div>
+
+        <div class="field span-4">
+          <label for="grupoNome">Grupo</label>
+          <input id="grupoNome" type="text" placeholder="Ex.: Grupo 01 - Materiais" />
+        </div>
+
+        <div class="field span-3">
+          <label for="quantidadeItens">Quantidade de itens</label>
+          <input id="quantidadeItens" type="number" min="1" step="1" value="1" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="btnAdicionar">Adicionar itens</button>
+        <button class="btn-secondary" id="btnExemplo">Carregar exemplo</button>
+        <button class="btn-success" id="btnExportar">Exportar CSV</button>
+        <button class="btn-success" id="btnExportarPdf">Exportar PDF</button>
+        <button class="btn-danger" id="btnLimpar">Limpar tudo</button>
+      </div>
+
+      <div class="hint">
+        O PL das empresas é digitado manualmente no mapa sintético. O percentual do cabeçalho substitui automaticamente os 5% nas fórmulas. 🧾
+      </div>
+    </div>
+
+    <div class="meta">
+      <div class="meta-card">
+        <div class="label">Quantidade de itens</div>
+        <div class="value" id="metaItens">0</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Total Licitado R$</div>
+        <div class="value" id="metaLicitado">R$ 0,00</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Total Classificado R$</div>
+        <div class="value" id="metaClassificado">R$ 0,00</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Diferença</div>
+        <div class="value" id="metaDiferenca">R$ 0,00</div>
+      </div>
+    </div>
+
+    <div class="panel panel-tabela">
+      <div class="panel-header-tabela">
+        <div>
+          <h2>Tabela comparativa</h2>
+          <p class="panel-subtitle">Edite diretamente os campos da tabela e acompanhe os totais automaticamente.</p>
+        </div>
+      </div>
+
+      <div class="table-shell">
+        <div class="table-wrap">
+          <table id="tabelaComparativa">
+            <thead>
+              <tr>
+                <th class="center">ITEM</th>
+                <th>DISCRIMINAÇÃO</th>
+                <th>EMPRESA VENCEDORA</th>
+                <th class="center">UND</th>
+                <th class="right">QTD</th>
+                <th class="right">UNIT COTADO</th>
+                <th class="right">TOTAL COTADO</th>
+                <th class="right">UNIT MENOR PREÇO</th>
+                <th class="right">TOTAL MENOR PREÇO</th>
+                <th class="right">%</th>
+                <th class="center">AÇÕES</th>
+              </tr>
+            </thead>
+            <tbody id="corpoTabela"></tbody>
+            <tfoot>
+              <tr class="total-licitado">
+                <td colspan="6">Total Licitado R$</td>
+                <td class="right" id="totalLicitado">R$ 0,00</td>
+                <td></td><td></td><td></td><td></td>
+              </tr>
+              <tr class="total-classificado">
+                <td colspan="8">T O T A L &nbsp; C L A S S I F I C A D O &nbsp; R$</td>
+                <td class="right" id="totalClassificado">R$ 0,00</td>
+                <td></td><td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="footer-note">Você pode editar diretamente as células da tabela item a item. ✨</div>
+    </div>
+
+    <div class="panel">
+      <h2>Mapa sintético</h2>
+      <div class="table-wrap">
+        <table id="tabelaSintetico">
+          <thead>
+            <tr>
+              <th>EMPRESA</th>
+              <th class="right">VALOR TOTAL GANHO</th>
+              <th class="right">PL MANUAL</th>
+              <th class="right">PL LIMITE</th>
+              <th class="center">SITUAÇÃO</th>
+              <th class="right">LIMITE COMPRAS</th>
+            </tr>
+          </thead>
+          <tbody id="corpoSintetico"></tbody>
+          <tfoot>
+            <tr class="total-classificado">
+              <td>TOTAL GERAL</td>
+              <td class="right" id="sintTotalGanho">R$ 0,00</td>
+              <td class="right" id="sintTotalPL">R$ 0,00</td>
+              <td class="right" id="sintTotalPLLimite">R$ 0,00</td>
+              <td class="center">-</td>
+              <td class="right" id="sintTotalLimiteCompras">R$ 0,00</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="planilha.js"></script>
+</body>
+</html>

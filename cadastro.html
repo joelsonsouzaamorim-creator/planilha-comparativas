@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicitação de Acesso</title>
+  <link rel="stylesheet" href="cadastro.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <h1>Solicitação de Acesso</h1>
+        <p>Preencha os dados abaixo para solicitar acesso ao sistema</p>
+      </div>
+
+      <form id="cadastroForm" class="form">
+        <div class="form-group">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="Digite seu nome completo" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="Digite seu e-mail" />
+        </div>
+
+        <div class="form-group">
+          <label for="funcao">Função solicitada</label>
+          <select id="funcao">
+            <option value="">Selecione a função</option>
+            <option value="Pregoeiro(a)">Pregoeiro(a)</option>
+            <option value="Administrador(a)">Administrador(a)</option>
+          </select>
+        </div>
+
+        <div class="info-box">
+          <strong>Importante:</strong>
+          <p>
+            Após o envio, sua solicitação ficará pendente até a autorização do administrador.
+            Quando aprovada, será gerada uma senha temporária.
+          </p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Solicitar acesso</button>
+          <button type="button" id="btnVoltar" class="btn btn-secondary">Voltar para login</button>
+        </div>
+      </form>
+
+      <div id="mensagem" class="message"></div>
+    </div>
+  </div>
+
+  <script src="cadastro.js"></script>
+</body>
+</html>
