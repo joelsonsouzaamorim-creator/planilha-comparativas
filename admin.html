@@ -23,6 +23,34 @@
     </aside>
 
     <main class="main-content">
+      <div class="perfil-barra">
+        <div class="perfil-dropdown">
+          <button type="button" class="perfil-botao" id="perfilBotao">
+            <div class="perfil-avatar" id="perfilAvatar">U</div>
+
+            <div class="perfil-textos">
+              <strong id="nomeUsuarioLogado">Usuário</strong>
+              <span id="funcaoUsuarioLogado">Administrador(a)</span>
+            </div>
+
+            <span class="perfil-seta">▼</span>
+          </button>
+
+          <div class="perfil-menu" id="perfilMenu">
+            <div class="perfil-menu-topo">
+              <strong id="menuNomeUsuario">Usuário</strong>
+              <span id="menuFuncaoAtual">Administrador(a)</span>
+            </div>
+
+            <div id="blocoTrocarPerfil"></div>
+
+            <button type="button" class="perfil-menu-item sair" id="btnSair">
+              Sair
+            </button>
+          </div>
+        </div>
+      </div>
+
       <header class="topbar">
         <div>
           <h1>Gerenciamento de Usuários</h1>
